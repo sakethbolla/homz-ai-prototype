@@ -31,11 +31,11 @@ class Settings(BaseSettings):
     # LangSmith Observability
     langchain_tracing_v2: str = "true"
     langchain_api_key: str = ""
-    langchain_project: str = "property-insight-engine"
+    langchain_project: str = "homz-ai-prototype"
     langchain_endpoint: str = "https://api.smith.langchain.com"
 
     # App
-    app_name: str = "Property Insight Engine"
+    app_name: str = "Homz AI Prototype"
     debug: bool = True
 
     model_config = {

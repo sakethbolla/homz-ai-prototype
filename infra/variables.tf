@@ -11,7 +11,7 @@ variable "aws_region" {
 variable "frontend_bucket_name" {
   description = "S3 bucket name for the React frontend (must be globally unique)"
   type        = string
-  default     = "property-insight-frontend-518435765808"
+  default     = "homz-ai-frontend-518435765808"
 }
 
 variable "xai_api_key" {

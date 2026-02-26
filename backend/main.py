@@ -1,5 +1,5 @@
 """
-Property Insight Engine — FastAPI Application Entry Point.
+Homz AI Prototype — FastAPI Application Entry Point.
 
 Teaching: This is the "main" file that wires everything together.
 FastAPI uses decorators (@app.get, @app.post) to map URLs to Python functions.

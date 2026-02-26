@@ -13,7 +13,7 @@ html = f"""<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
-<title>Property Insight Engine — Interview Guide</title>
+<title>Homz AI Prototype — Interview Guide</title>
 <style>
   @import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap');
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This Terraform config defines the production deployment for Property Insight Engine. It is **conceptual** — the code is valid and deployable but intentionally not deployed (to avoid AWS costs).
+This Terraform config defines the production deployment for Homz AI Prototype. It is **conceptual** — the code is valid and deployable but intentionally not deployed (to avoid AWS costs).
 
 ## Architecture
 

@@ -1,4 +1,4 @@
-# Property Insight Engine — SnapHomz Interview Guide
+# Homz AI Prototype — Interview Guide
 
 ---
 
@@ -289,5 +289,5 @@ RETURN p, n, s, a
 - **Temperature settings:** 0.1 (extraction), 0.3 (decision), 0.5 (action plan), 0.7 (summaries and follow-ups)
 - **Model:** llama-3.3-70b-versatile on Groq (free tier, OpenAI-compatible)
 - **AWS resources:** Lambda, API Gateway, S3, CloudFront, ECR, Secrets Manager
-- **LangSmith project:** `property-insight-engine`
+- **LangSmith project:** `homz-ai-prototype`
 - **Live URL:** `https://d119k2siwl7r4d.cloudfront.net`

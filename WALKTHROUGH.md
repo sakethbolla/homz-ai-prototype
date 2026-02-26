@@ -1,4 +1,4 @@
-# Property Insight Engine — Interview Walkthrough
+# Homz AI Prototype — Interview Walkthrough
 
 > An AI-powered real estate decision platform built for SnapHomz-style use cases:
 > conversational search, guided workflows, and intelligent buy/rent analysis.
@@ -168,7 +168,7 @@ The original version used a custom SQLite logger. LangSmith provides:
 
 ### How to access traces
 1. Go to [smith.langchain.com](https://smith.langchain.com)
-2. Open the `property-insight-engine` project
+2. Open the `homz-ai-prototype` project
 3. Each trace shows: endpoint metadata, prompt version, tokens, latency, full I/O
 
 ### Interview talking points

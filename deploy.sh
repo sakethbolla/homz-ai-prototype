@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# Deploy Property Insight Engine to AWS
+# Deploy Homz AI Prototype to AWS
 #
 # This script does everything:
 # 1. Terraform creates AWS resources (ECR, Lambda, API Gateway, S3, CloudFront)
@@ -78,21 +78,21 @@ aws ecr get-login-password --region "$AWS_REGION" | \
 
 info "Building Docker image..."
 cd "$BACKEND_DIR"
-docker build --platform linux/amd64 -t property-insight-api .
+docker build --platform linux/amd64 -t homz-ai-api .
 
 info "Pushing to ECR..."
-docker tag property-insight-api:latest "$ECR_URL:latest"
+docker tag homz-ai-api:latest "$ECR_URL:latest"
 docker push "$ECR_URL:latest"
 
 info "Updating Lambda with new image..."
 aws lambda update-function-code \
-  --function-name property-insight-api \
+  --function-name homz-ai-api \
   --image-uri "$ECR_URL:latest" \
   --region "$AWS_REGION" > /dev/null
 
 # Wait for Lambda to finish updating
 info "Waiting for Lambda update..."
-aws lambda wait function-updated-v2 --function-name property-insight-api --region "$AWS_REGION"
+aws lambda wait function-updated-v2 --function-name homz-ai-api --region "$AWS_REGION"
 
 info "Backend deployed ✓"
 

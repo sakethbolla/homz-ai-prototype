@@ -1,5 +1,5 @@
 # =============================================================================
-# Property Insight Engine — Terraform Infrastructure (DEPLOYABLE)
+# Homz AI Prototype — Terraform Infrastructure (DEPLOYABLE)
 #
 # Architecture:
 #   User → CloudFront (CDN) → S3 (React static files)
@@ -31,7 +31,7 @@ data "aws_region" "current" {}
 # =============================================================================
 
 resource "aws_ecr_repository" "backend" {
-  name                 = "property-insight-api"
+  name                 = "homz-ai-api"
   image_tag_mutability = "MUTABLE"
   force_delete         = true
 
@@ -45,8 +45,8 @@ resource "aws_ecr_repository" "backend" {
 # =============================================================================
 
 resource "aws_secretsmanager_secret" "xai_api_key" {
-  name                    = "property-insight/xai-api-key"
-  description             = "xAI Grok API key for the Property Insight Engine"
+  name                    = "homz-ai/xai-api-key"
+  description             = "xAI Grok API key for Homz AI Prototype"
   recovery_window_in_days = 0 # Allow immediate deletion for demo
 }
 
@@ -60,7 +60,7 @@ resource "aws_secretsmanager_secret_version" "xai_api_key" {
 # =============================================================================
 
 resource "aws_iam_role" "lambda_role" {
-  name = "property-insight-lambda-role"
+  name = "homz-ai-lambda-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -92,7 +92,7 @@ resource "aws_iam_role_policy" "lambda_secrets" {
 }
 
 resource "aws_lambda_function" "api" {
-  function_name = "property-insight-api"
+  function_name = "homz-ai-api"
   role          = aws_iam_role.lambda_role.arn
   package_type  = "Image"
   image_uri     = "${aws_ecr_repository.backend.repository_url}:latest"
@@ -106,7 +106,7 @@ resource "aws_lambda_function" "api" {
       XAI_MODEL              = "llama-3.3-70b-versatile"
       LANGCHAIN_TRACING_V2   = "true"
       LANGCHAIN_API_KEY      = var.langchain_api_key
-      LANGCHAIN_PROJECT      = "property-insight-engine"
+      LANGCHAIN_PROJECT      = "homz-ai-prototype"
       LANGCHAIN_ENDPOINT     = "https://api.smith.langchain.com"
     }
   }
@@ -121,7 +121,7 @@ resource "aws_lambda_function" "api" {
 # =============================================================================
 
 resource "aws_apigatewayv2_api" "api" {
-  name          = "Property Insight API"
+  name          = "Homz AI API"
   protocol_type = "HTTP"
   description   = "AI-powered real estate decision engine API"
 
@@ -187,7 +187,7 @@ resource "aws_s3_bucket_public_access_block" "frontend" {
 }
 
 resource "aws_cloudfront_origin_access_control" "frontend" {
-  name                              = "property-insight-oac"
+  name                              = "homz-ai-oac"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"

@@ -36,9 +36,9 @@ export default function Layout({ activeTab, onTabChange, children }: LayoutProps
         {/* Logo */}
         <div className="px-6 py-5 border-b border-gray-100">
           <h1 className="text-xl font-bold text-gray-900">
-            Property<span className="text-orange-500">Insight</span>
+            Homz<span className="text-orange-500">AI</span>
           </h1>
-          <p className="text-xs text-gray-400 mt-0.5">AI-powered real estate engine</p>
+          <p className="text-xs text-gray-400 mt-0.5">AI-powered real estate prototype</p>
         </div>
 
         {/* Navigation */}
@@ -99,7 +99,7 @@ export default function Layout({ activeTab, onTabChange, children }: LayoutProps
             </svg>
           </button>
           <span className="text-sm font-semibold text-gray-900">
-            Property<span className="text-orange-500">Insight</span>
+            Homz<span className="text-orange-500">AI</span>
           </span>
           <div className="w-9" />
         </header>

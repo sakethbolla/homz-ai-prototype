@@ -1,6 +1,6 @@
-# Property Insight Engine
+# Homz AI Prototype
 
-> An AI-powered real estate decision engine — conversational search, decision summaries, and guided workflows built with FastAPI, xAI Grok, React, Neo4j, and Terraform.
+> An AI-powered real estate decision engine — conversational search, buy-vs-rent analysis, and guided home-buying workflows built with FastAPI, Groq LLM, React, Neo4j, and Terraform.
 
 ## Architecture
 
@@ -26,8 +26,8 @@
 
 ```bash
 # 1. Clone and configure
-git clone https://github.com/yourusername/property-insight-engine.git
-cd property-insight-engine
+git clone https://github.com/sakethbolla/homz-ai-prototype.git
+cd homz-ai-prototype
 cp .env.example .env
 # Edit .env and add your XAI_API_KEY (free at https://console.x.ai/)
 
@@ -188,7 +188,7 @@ curl -X POST http://localhost:8000/api/v1/search \
 ## Project Structure
 
 ```
-property-insight-engine/
+homz-ai-prototype/
 ├── README.md
 ├── docker-compose.yml
 ├── .github/workflows/ci.yml
